@@ -1,3 +1,6 @@
-# Site
+# KreatifSan web sitesi
 
-Web sitesinin HTML dosyaları.
+Wix üzerinde yayınlanan sitenin dosyaları.
+
+- Sayfalar: `*.html`, stiller ve ikonlar: `assets/`
+- `_kaynak/`: sayfaları üreten betikler (Python ve JS) ve hizmet içerikleri
