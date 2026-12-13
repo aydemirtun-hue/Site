@@ -583,8 +583,8 @@ def page_ai(s):
         <h1>İşinizi yazın, yapay zeka sizin yerinize yapsın.</h1>
         <p class="lead">Evrak toplayan, verinizi analiz eden ve ekibinizin ID ve şifreyle girdiği, herkesin yalnızca kendi yetkisini gördüğü bir kurumsal panel kuruyoruz.</p>
         <div class="actions">
-          <a class="btn btn-primary" href="#demo">Ücretsiz demo isteyin</a>
-          <a class="btn btn-ghost" href="{AI_WA}" target="_blank" rel="noopener">{WA_ICON}WhatsApp'tan sorun</a>
+          <a class="btn btn-primary" href="panel-demo.html">Canlı demoyu deneyin</a>
+          <a class="btn btn-ghost" href="#demo">Ücretsiz demo isteyin</a>
         </div>
       </div>
       {chat_mock()}
@@ -651,7 +651,7 @@ def home_ai_teaser():
       <p class="lead" style="margin-top:1.2rem">Evrak toplayan, veri analiz eden ve 200 kullanıcıya kadar ID ve şifreyle giriş yapılan, görev bazlı yetkili bir panel.</p>
       <div class="actions">
         <a class="btn btn-primary" href="yapay-zeka-cozumleri.html#demo">Ücretsiz demo isteyin</a>
-        <a class="btn btn-ghost" href="yapay-zeka-cozumleri.html">Paneli inceleyin</a>
+        <a class="btn btn-ghost" href="panel-demo.html">Canlı demoyu deneyin</a>
       </div>
     </div>
     {chat_mock(compact=True)}
