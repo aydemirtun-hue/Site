@@ -17,7 +17,7 @@ function build(data, idx) {
   const head = (title, desc, lds) => headTop + "<title>" + esc(title) + '</title><meta name="description" content="' + esc(desc) + '"><meta property="og:type" content="website"><meta property="og:title" content="' + esc(title) + '"><meta property="og:description" content="' + esc(desc) + '">' + headMid + lds.map(o => '<script type="application/ld+json">' + jd(o) + "</script>").join("") + "</head><body>";
   const header = cur => {
     let h = headerTpl;
-    if (cur) h = h.replace('<a href="' + cur + '.html">', '<a href="' + cur + '.html" aria-current="page">');
+    if (cur) h = h.split('<a href="' + cur + '.html">').join('<a href="' + cur + '.html" aria-current="page">');
     return h;
   };
   const svcList = items => items.map(s => '<li><a href="' + s.slug + '.html"><span class="ic">' + ico(s.icon) + "</span><h3>" + esc(s.name) + "</h3><p>" + esc(s.short) + '</p><span class="go">İncele</span></a></li>').join("");
@@ -26,6 +26,7 @@ function build(data, idx) {
   const out = [];
 
   for (const s of S) {
+    if (s.custom) continue;
     const lds = [
       { "@context": "https://schema.org", "@type": "Service", "name": s.name, "description": s.desc, "provider": { "@type": "ProfessionalService", "name": "KreatifSan", "telephone": PHONE }, "areaServed": "TR" },
       { "@context": "https://schema.org", "@type": "FAQPage", "mainEntity": s.faq.map(([q, a]) => ({ "@type": "Question", "name": q, "acceptedAnswer": { "@type": "Answer", "text": a } })) }

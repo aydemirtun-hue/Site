@@ -43,6 +43,20 @@
     }
   }
 
+  // Demo formu: bilgileri WhatsApp mesajı olarak hazırlar
+  var form = document.getElementById('demo-form');
+  if (form) {
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var f = form.elements;
+      var text = 'Merhaba KreatifSan, yapay zeka paneli için demo istiyorum.\n' +
+        'Ad: ' + f.ad.value + '\nFirma: ' + f.firma.value +
+        '\nKullanıcı sayısı: ' + f.kisi.value +
+        (f.is.value ? '\nDevretmek istediğim iş: ' + f.is.value : '');
+      window.open('https://wa.me/' + form.getAttribute('data-wa') + '?text=' + encodeURIComponent(text), '_blank', 'noopener');
+    });
+  }
+
   var y = document.getElementById('yil');
   if (y) y.textContent = new Date().getFullYear();
 })();
